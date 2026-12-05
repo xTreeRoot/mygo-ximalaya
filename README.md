@@ -108,3 +108,9 @@ AGPL-3.0-only。依赖和协议参考见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NO
 ### 0.1.10
 
 “我喜欢的声音”接入平台列表与红心。播放器和歌曲列表可以将单集真正添加到喜马拉雅账号的这个列表；也可取消喜欢。使用官网公开的 `/revision/my/getLikeTracks` 分页和 `/revision/like/setLikeTrack`、`cancelLikeTrack` 表单合同（已对照官网脚本 1e1a58.js 和 96cb09.js）。该系统列表不可改名或删除，但声明 `addable` 允许宿主添加。当前未实现 App 自建听单的创建与编辑，不使用会公开发布内容的转载专辑接口冒充。真实账号写入尚未验收。
+
+## 四端通用包
+
+桌面、iOS、Android 和 NAS 使用同一个 `id`、版本和 `dist/plugin-universal.zip`。NAS 在运行山海的设备端执行同一份插件，不在浏览器存储账号；账号、设置和下载仍各自隔离。安装和更新代码不搬运其他设备的 Cookie，也不删除原有私有数据。不同宿主仅按已实现能力开放登录、BT 和解码入口。
+
+构建：`python3 scripts/package-universal.py --esbuild /absolute/path/to/esbuild`。输出仅包含公开源码构建结果、清单、许可证和说明；`UNIVERSAL.json` 记录四端目标及每个文件的 SHA-256。真实账号和会员内容需分别验收，不以离线合同测试代替。

@@ -1,6 +1,6 @@
 {
   "name": "mygo-ximalaya",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-only",
@@ -10,7 +10,8 @@
     "pretest": "npm run build",
     "test": "node --test tests/*.test.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "pack": "npm run build && python3 scripts/pack.py"
+    "pack": "npm run build && python3 scripts/pack.py",
+    "package:universal": "python3 scripts/package-universal.py"
   },
   "dependencies": {
     "@noble/ciphers": "2.4.0"
